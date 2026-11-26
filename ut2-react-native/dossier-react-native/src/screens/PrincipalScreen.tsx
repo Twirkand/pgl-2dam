@@ -1,151 +1,66 @@
-import { useState } from 'react';
-import { Image, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { View, Text, StyleSheet } from 'react-native';
+import TeclaCalculadora from '../components/TeclaCalculadora';
+import useCalculadora from '../hooks/useCalculadora';
 
-type TipoJustify = 'flex-start' | 'flex-end' | 'center' | 'space-between' | 'space-around' | 'space-evenly';
-type TipoAlign = 'flex-start' | 'flex-end' | 'center' | 'stretch';
+export default function CalculadoraHookScreen() {
+  const { resultado, pulsarNumero, pulsarPunto, pulsarOperacion, pulsarIgual, borrar } =
+    useCalculadora();
 
-const VALORES_JUSTIFY: TipoJustify[] = [
-    'flex-start', 'flex-end', 'center', 'space-between', 'space-around', 'space-evenly'
-];
+  return (
+    <View style={styles.contenedor}>
+      <View style={styles.pantalla}>
+        <Text style={styles.resultado} numberOfLines={1} adjustsFontSizeToFit>
+          {resultado}
+        </Text>
+      </View>
 
-export default function PrincipalScreen() {
-    const [textoInput, setTextoInput] = useState('center');
-    const [justify, setJustify] = useState<TipoJustify>('center');
-    const [align, setAlign] = useState<TipoAlign>('center');
-
-    const CambioTexto = (texto: string) => {
-        setTextoInput(texto);
-        const limpio = texto.trim().toLowerCase() as TipoJustify;
-        if (VALORES_JUSTIFY.includes(limpio)) {
-            setJustify(limpio);
-        }
-    };
-
-    return (
-        <SafeAreaView style={styles.contenedorPrincipal}>
-            <Text style={styles.titulo}>Alineación e Imágenes</Text>
-
-            <View style={styles.filaEstado}>
-                <Text style={styles.etiqueta}>Justify: {justify}</Text>
-                <Text style={styles.etiqueta}>Align: {align}</Text>
-            </View>
-
-            <TextInput
-                style={styles.input}
-                placeholder="Center, flex-start....."
-                value={textoInput}
-                onChangeText={CambioTexto}
-                autoCapitalize="none"
-            />
-
-
-            <View style={styles.controles}>
-                {(['flex-start', 'center', 'flex-end'] as TipoAlign[]).map((opcion) => (
-                    <TouchableOpacity
-                        key={opcion}
-                        style={[styles.boton, align === opcion && styles.botonActivo]}
-                        onPress={() => setAlign(opcion)}
-                    >
-                        <Text style={styles.textoBoton}>{opcion}</Text>
-                    </TouchableOpacity>
-                ))}
-            </View>
-
-            <View style={[styles.escenario, { justifyContent: justify, alignItems: align }]}>
-                <Image
-                    source={require('../../imagenes/dani.webp')}
-                    style={styles.imagen}
-                />
-
-                <Image
-                    source={{ uri: 'https://www.suenosmusicales.es/wp-content/uploads/2019/10/Pepe-Viyuela-artista-book-512x512.jpg' }}
-                    style={styles.imagen}
-                />
-
-                <Image
-                    source={{ uri: 'https://www.guiadecadiz.com/sites/default/files/2023/AGENDA/flamenco/cigala.jpg' }}
-                    style={styles.imagen}
-                />
-            </View>
-        </SafeAreaView>
-    );
+      <View style={styles.fila}>
+        <TeclaCalculadora texto="C" onPress={borrar} color="#a5a5a5" doble />
+        <TeclaCalculadora texto="÷" onPress={() => pulsarOperacion('÷')} color="orange" />
+      </View>
+      <View style={styles.fila}>
+        <TeclaCalculadora texto="7" onPress={() => pulsarNumero('7')} />
+        <TeclaCalculadora texto="8" onPress={() => pulsarNumero('8')} />
+        <TeclaCalculadora texto="9" onPress={() => pulsarNumero('9')} />
+        <TeclaCalculadora texto="×" onPress={() => pulsarOperacion('×')} color="orange" />
+      </View>
+      <View style={styles.fila}>
+        <TeclaCalculadora texto="4" onPress={() => pulsarNumero('4')} />
+        <TeclaCalculadora texto="5" onPress={() => pulsarNumero('5')} />
+        <TeclaCalculadora texto="6" onPress={() => pulsarNumero('6')} />
+        <TeclaCalculadora texto="-" onPress={() => pulsarOperacion('-')} color="orange" />
+      </View>
+      <View style={styles.fila}>
+        <TeclaCalculadora texto="1" onPress={() => pulsarNumero('1')} />
+        <TeclaCalculadora texto="2" onPress={() => pulsarNumero('2')} />
+        <TeclaCalculadora texto="3" onPress={() => pulsarNumero('3')} />
+        <TeclaCalculadora texto="+" onPress={() => pulsarOperacion('+')} color="orange" />
+      </View>
+      <View style={styles.fila}>
+        <TeclaCalculadora texto="0" onPress={() => pulsarNumero('0')} doble />
+        <TeclaCalculadora texto="." onPress={pulsarPunto} />
+        <TeclaCalculadora texto="=" onPress={pulsarIgual} color="orange" />
+      </View>
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
-    contenedorPrincipal: {
-        flex: 1,
-        paddingHorizontal: 20,
-        paddingBottom: 20,
-        backgroundColor: '#a39f9f',
-    },
-    titulo: {
-        fontSize: 20,
-        fontWeight: 'bold',
-        color: 'yellow',
-        textAlign: 'center',
-        marginVertical: 10,
-    },
-    filaEstado: {
-        flexDirection: 'row',
-        justifyContent: 'center',
-        gap: 10,
-        marginBottom: 10,
-    },
-    etiqueta: {
-        backgroundColor: '#dc1010',
-        color: 'white',
-        fontWeight: 'bold',
-        fontSize: 13,
-        paddingHorizontal: 14,
-        paddingVertical: 6,
-        borderRadius: 20,
-        overflow: 'hidden',
-    },
-    input: {
-        backgroundColor: 'white',
-        paddingHorizontal: 12,
-        paddingVertical: 10,
-        borderRadius: 8,
-        borderWidth: 2,
-        borderColor: 'black',
-        marginBottom: 10,
-        fontSize: 15,
-    },
-    controles: {
-        gap: 8,
-        marginBottom: 15,
-    },
-    boton: {
-        width: '100%',
-        backgroundColor: '#e483ff',
-        paddingVertical: 10,
-        borderRadius: 8,
-        alignItems: 'center',
-        borderWidth: 2,
-        borderColor: 'black',
-    },
-    botonActivo: {
-        backgroundColor: '#e61492',
-    },
-    textoBoton: {
-        color: 'white',
-        fontWeight: 'bold',
-        fontSize: 14,
-    },
-    escenario: {
-        flex: 1,
-        flexDirection: 'column',
-        flexWrap: 'nowrap',
-        backgroundColor: '#cfcbcb',
-        padding: 15,
-        borderWidth: 2,
-        borderColor: 'black',
-        gap: 10
-    },
-    imagen: {
-        width: 85,
-        height: 85,
-        borderRadius: 10,
-    },
+  contenedor: {
+    flex: 1,
+    backgroundColor: 'black',
+    justifyContent: 'flex-end',
+    padding: 10,
+  },
+  pantalla: {
+    padding: 20,
+    alignItems: 'flex-end',
+  },
+  resultado: {
+    color: 'white',
+    fontSize: 70,
+  },
+  fila: {
+    flexDirection: 'row',
+  },
 });

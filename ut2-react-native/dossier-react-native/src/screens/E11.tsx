@@ -1,0 +1,66 @@
+import { View, Text, StyleSheet } from 'react-native';
+import TeclaCalculadora from '../components/TeclaCalculadora';
+import useCalculadora from '../hooks/useCalculadora';
+
+export default function CalculadoraHookScreen() {
+  const { resultado, pulsarNumero, pulsarPunto, pulsarOperacion, pulsarIgual, borrar } =
+    useCalculadora();
+
+  return (
+    <View style={styles.contenedor}>
+      <View style={styles.pantalla}>
+        <Text style={styles.resultado} numberOfLines={1} adjustsFontSizeToFit>
+          {resultado}
+        </Text>
+      </View>
+
+      <View style={styles.fila}>
+        <TeclaCalculadora texto="C" onPress={borrar} color="#a5a5a5" doble />
+        <TeclaCalculadora texto="÷" onPress={() => pulsarOperacion('÷')} color="orange" />
+      </View>
+      <View style={styles.fila}>
+        <TeclaCalculadora texto="7" onPress={() => pulsarNumero('7')} />
+        <TeclaCalculadora texto="8" onPress={() => pulsarNumero('8')} />
+        <TeclaCalculadora texto="9" onPress={() => pulsarNumero('9')} />
+        <TeclaCalculadora texto="×" onPress={() => pulsarOperacion('×')} color="orange" />
+      </View>
+      <View style={styles.fila}>
+        <TeclaCalculadora texto="4" onPress={() => pulsarNumero('4')} />
+        <TeclaCalculadora texto="5" onPress={() => pulsarNumero('5')} />
+        <TeclaCalculadora texto="6" onPress={() => pulsarNumero('6')} />
+        <TeclaCalculadora texto="-" onPress={() => pulsarOperacion('-')} color="orange" />
+      </View>
+      <View style={styles.fila}>
+        <TeclaCalculadora texto="1" onPress={() => pulsarNumero('1')} />
+        <TeclaCalculadora texto="2" onPress={() => pulsarNumero('2')} />
+        <TeclaCalculadora texto="3" onPress={() => pulsarNumero('3')} />
+        <TeclaCalculadora texto="+" onPress={() => pulsarOperacion('+')} color="orange" />
+      </View>
+      <View style={styles.fila}>
+        <TeclaCalculadora texto="0" onPress={() => pulsarNumero('0')} doble />
+        <TeclaCalculadora texto="." onPress={pulsarPunto} />
+        <TeclaCalculadora texto="=" onPress={pulsarIgual} color="orange" />
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  contenedor: {
+    flex: 1,
+    backgroundColor: 'black',
+    justifyContent: 'flex-end',
+    padding: 10,
+  },
+  pantalla: {
+    padding: 20,
+    alignItems: 'flex-end',
+  },
+  resultado: {
+    color: 'white',
+    fontSize: 70,
+  },
+  fila: {
+    flexDirection: 'row',
+  },
+});
