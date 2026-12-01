@@ -197,3 +197,82 @@ Cread una pantalla con estos elementos: un campo de texto que permita elegir un 
 
 Indicad en pantalla cuál es la alineación activa, de forma que pueda comprobarse el funcionamiento.
 
+![](./imagenes/9.png)
+
+### Práctica 10. Calculadora
+
+Reproducid la calculadora de la figura: pantalla de resultado y filas de teclas numéricas y de operaciones. Construid los botones como componentes reutilizables con `TouchableOpacity`. Utilizad Flexbox para las filas y mantened el resultado en un estado. Deben funcionar las operaciones que decidáis implementar según el diseño de referencia; evitad evaluar directamente cadenas arbitrarias con `eval`.
+
+**Organización recomendada:** `CalculadoraScreen.tsx` contendrá la interfaz, y un componente `TeclaCalculadora.tsx` definirá el aspecto y la interacción de cada tecla. Conservad la práctica 10: la práctica siguiente extraerá su lógica a un hook, pero no debe eliminar su resultado.
+
+![](./imagenes/10.png)
+
+### Práctica 11. Hook personalizado para la calculadora
+
+Extraed de la calculadora las variables de estado y las funciones que no forman parte del JSX a un hook `src/hooks/useCalculadora.ts`. La pantalla importará el hook y utilizará los valores y funciones que este devuelva. Comprobad que la calculadora sigue funcionando.
+
+![](./imagenes/11.png)
+
+### Práctica 12. Color aleatorio con confirmación
+
+Cread una pantalla con un botón «Cambiar de color». Al pulsarlo elegid aleatoriamente un color de una lista y mostrad una alerta indicando cuál se propone. Si se acepta, cambiad el fondo; si se cancela, conservad el anterior.
+
+Para solicitar texto dentro de un diálogo en Android, crearemos un componente compatible con Expo en lugar de depender de un paquete nativo de terceros.
+
+![](./imagenes/12.png)
+![](./imagenes/12_2.png)
+
+### Práctica 13. Introducir el color
+
+Repetid la práctica 12, pero permitiendo escribir el color mediante el diálogo. Al aceptar un valor válido, cambiad el fondo de la pantalla. Si se cancela, no cambiéis nada.
+
+### `Switch`
+
+`Switch` es un control booleano. Se conecta a `value` y `onValueChange` y permite personalizar el color del indicador con `thumbColor`.
+
+```tsx
+<Switch value={activo} onValueChange={setActivo} thumbColor={activo ? 'orange' : 'brown'} />
+```
+
+![](./imagenes/13.png)
+![](./imagenes/13_2.png)
+
+
+### Práctica 14. Borde activado por Switch
+
+Reproducid el control de referencia: indicador marrón cuando está desactivado y naranja cuando está activado. Al activarlo, mostrad un borde rojo alrededor de la pantalla; al desactivarlo, quitad el borde.
+
+![](./imagenes/14.png)
+
+### Práctica 15. Completar el formulario
+
+Reproducid el ejemplo de persona (nombre, edad y jubilación) e **incorporad el `Switch` del campo `casado`**. Los cuatro campos deben actualizar correctamente el estado y mostrarse en un resumen final.
+
+![](./imagenes/15.png)
+
+### Práctica 16. Lista de productos
+
+Sustituid la lista de personas del ejemplo por una lista de productos. Cada elemento mostrará **nombre, precio y stock**. No añadáis separador entre elementos. Utilizad `index` dentro de `renderItem` para alternar el color de fondo entre posiciones pares e impares. La cabecera debe decir «Lista Productos», estar centrada y tener un tamaño mayor.
+
+![](./imagenes/16.png)
+
+### Práctica 17. Tarjetas para calcular el IMC
+
+Cread un componente `CardPersona.tsx` con los campos `id`, `nombre`, `altura` y `peso` y el cálculo del índice de masa corporal (IMC = peso en kg / altura en metros al cuadrado). La pantalla contenedora tendrá un botón «+» para añadir tarjetas y cada tarjeta dispondrá de un botón para eliminarla.
+
+**Claves de implementación:** el contenedor mantiene un array de identificadores y crea las tarjetas con claves estables; cada tarjeta puede gestionar sus campos locales, mientras que la eliminación se comunica al componente padre mediante una función recibida por props. Validar las cifras evita dividir entre cero.
+
+![](./imagenes/17.png)
+
+### Práctica 18. Diario de emociones
+
+Cread una pantalla con `TextInput`, un botón y una zona donde mostrar las entradas del diario. Cada entrada contendrá el texto escrito, la fecha y la hora (incluidos los segundos) y un icono de emoción. Si el texto incluye `:-)`, mostrad un icono sonriente; si incluye `:-(`, un icono triste. Guardad las entradas en un array de estado para que no desaparezcan al añadir otra.
+
+![](./imagenes/18.png)
+
+### Práctica 19. Insertar emoticonos en el texto
+
+Cread otra pantalla con varios iconos de emociones encima de un `TextInput`. Al pulsar uno de los iconos, añadid la secuencia de texto correspondiente (por ejemplo, `:-)` o `:-(`) al final del contenido del campo. Utilizad `setTexto(actual => actual + ' :-)')` y mantened el campo controlado.
+
+![](./imagenes/19.png)
+

@@ -1,6 +1,7 @@
 import { View, Text, StyleSheet } from 'react-native';
 import TeclaCalculadora from '../components/TeclaCalculadora';
 import useCalculadora from '../hooks/useCalculadora';
+import React from "react";
 
 export default function CalculadoraHookScreen() {
   const { resultado, pulsarNumero, pulsarPunto, pulsarOperacion, pulsarIgual, borrar } =

@@ -1,6 +1,7 @@
 
 // Práctica 1. Hola mundo
 
+import React from "react";
 import { StyleSheet, Text, View } from 'react-native';
 
 

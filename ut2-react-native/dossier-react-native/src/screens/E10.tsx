@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import TeclaCalculadora from '../components/TeclaCalculadora';
+import React from "react";
 
 export default function CalculadoraScreen() {
   const [resultado, setResultado] = useState('0');

@@ -1,3 +1,4 @@
+import React from "react";
 import { useState } from 'react';
 import { View, Button, Modal, TextInput, Alert, StyleSheet } from 'react-native';
 

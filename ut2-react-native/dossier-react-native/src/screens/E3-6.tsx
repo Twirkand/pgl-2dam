@@ -59,6 +59,7 @@ const styles = StyleSheet.create({
 });
 **/
 
+import React from "react";
 import { useState } from 'react';
 import { StyleSheet, Text, TouchableHighlight, TouchableOpacity, View } from 'react-native';
 
